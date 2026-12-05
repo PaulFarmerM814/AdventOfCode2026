@@ -1,5 +1,5 @@
 with Day1_2026;
---  with day2_2026;
+with day2_2026;
 --  with day3_2026;
 --  with day4_2026;
 --  with day5_2026;
@@ -16,7 +16,7 @@ procedure AdventOfCode2026 is
 begin
 
    Day1_2026.run;
-   --  Day2_2026.run;
+   Day2_2026.run;
    --  Day3_2026.run;
    --  Day4_2026.run;
    --  Day5_2026.run;
