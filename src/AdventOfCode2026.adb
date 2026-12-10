@@ -2,7 +2,7 @@ with Day1_2026;
 with day2_2026;
 with day3_2026;
 with day4_2026;
---  with day5_2026;
+with day5_2026;
 --  with day6_2026;
 --  with day7_2026;
 --  with day8_2026;
@@ -19,7 +19,7 @@ begin
    Day2_2026.run;
    Day3_2026.run;
    Day4_2026.run;
-   --  Day5_2026.run;
+   Day5_2026.run;
    --  Day6_2026.run;
    --  Day7_2026.run;
    --  Day8_2026.run;
