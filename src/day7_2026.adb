@@ -194,7 +194,7 @@ package body Day7_2026 is
                                         New_Item => New_Variable);
             end if;
 
-            Ada.Text_Io.Put_Line(Gnat.String_Split.Slice (Split_String, 1) & " is X: " & Variable_B_Int'Img & " Y: " & Variable_C_Int'Img);
+            Ada.Text_Io.Put_Line (Gnat.String_Split.Slice (Split_String, 1) & " is X: " & Variable_B_Int'Img & " Y: " & Variable_C_Int'Img);
 
          elsif Ada.Strings.Unbounded.Index (Source  => USV,
                                             Pattern => "between") /= 0
@@ -307,21 +307,15 @@ package body Day7_2026 is
    procedure Run is
 
       use type Ada.Strings.Unbounded.Unbounded_String;
-      use type Instruction_List.Cursor;
-      use type Variable_Hashed_Maps.Cursor;
 
       Input_File   : Ada.Text_IO.File_Type;
 
-      Cursor : Instruction_List.Cursor;
-
       Current_Instruction : Instruction_Access_Type;
-
-      Variable_Iter       : Variable_Hashed_Maps.Cursor;
 
       Variable_A          : Variable_Access_Type;
 
       Shovel : Variable_Access_Type;
-      X : Variable_Access_Type;
+      X      : Variable_Access_Type;
 
       Unused_Count : Integer := 0;
 
@@ -333,9 +327,6 @@ package body Day7_2026 is
          Current_Instruction  : Instruction_Access_Type;
          Current_Instruction2 : Instruction_Access_Type;
 
-         Cursor              : Instruction_List.Cursor;
-         Cursor_2            : Instruction_List.Cursor;
-
          Variable_A : Variable_Access_Type;
          Variable_B : Variable_Access_Type;
          Variable_C : Variable_Access_Type;
@@ -346,21 +337,17 @@ package body Day7_2026 is
 
       begin
 
-         Cursor := Instruction_List.First (Container => Input_Instruction_List);
-
-         while Cursor /= Instruction_List.No_Element
+         for Cursor of Input_Instruction_List
          loop
-            Current_Instruction := Instruction_List.Element (Position => Cursor);
+            Current_Instruction := Cursor;
 
             case Current_Instruction.Instruction is
                when Mid_Point  =>
-                  Cursor_2 := Instruction_List.First (Container => Input_Instruction_List);
-
-                  while Cursor_2 /= Instruction_List.No_Element
+                  for Cursor_2 of Input_Instruction_List
                   loop
                      if (Cursor /= Cursor_2)
                      then
-                        Current_Instruction2 := Instruction_List.Element (Position => Cursor_2);
+                        Current_Instruction2 := Cursor_2;
                         if Current_Instruction2.Instruction = Mid_Point
                         then
                            Variable_A := Input_Variables.Element (Key => Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_A));
@@ -368,8 +355,8 @@ package body Day7_2026 is
                            Variable_C := Input_Variables.Element (Key => Ada.Strings.Unbounded.To_String (Current_Instruction2.Variable_A));
                            Variable_D := Input_Variables.Element (Key => Ada.Strings.Unbounded.To_String (Current_Instruction2.Variable_B));
 
-                           From_Variable := Null;
-                           To_Variable   := Null;
+                           From_Variable := null;
+                           To_Variable   := null;
 
                            if Current_Instruction2.Variable_Name = Current_Instruction.Variable_Name
                            then
@@ -385,8 +372,7 @@ package body Day7_2026 is
                                     From_Variable := Variable_B;
                                     To_Variable   := Variable_D;
                                  end if;
-                              end if;
-                              if Current_Instruction.Variable_A = Current_Instruction2.Variable_B
+                              elsif Current_Instruction.Variable_A = Current_Instruction2.Variable_B
                               then
                                  if not Variable_C.Variable_Set
                                  then
@@ -398,8 +384,7 @@ package body Day7_2026 is
                                     From_Variable := Variable_C;
                                     To_Variable   := Variable_B;
                                  end if;
-                              end if;
-                              if Current_Instruction.Variable_B = Current_Instruction2.Variable_A
+                              elsif Current_Instruction.Variable_B = Current_Instruction2.Variable_A
                               then
                                  if not Variable_A.Variable_Set
                                  then
@@ -411,8 +396,7 @@ package body Day7_2026 is
                                     From_Variable := Variable_A;
                                     To_Variable   := Variable_D;
                                  end if;
-                              end if;
-                              if Current_Instruction.Variable_B = Current_Instruction2.Variable_B
+                              elsif Current_Instruction.Variable_B = Current_Instruction2.Variable_B
                               then
                                  if not Variable_A.Variable_Set
                                  then
@@ -490,8 +474,8 @@ package body Day7_2026 is
                               if (Current_Instruction.Variable_A = Current_Instruction2.Variable_A and then
                                   Current_Instruction.Variable_B = Current_Instruction2.Variable_B)
                                 or else
-                                 (Current_Instruction.Variable_A = Current_Instruction2.Variable_B and then
-                                  Current_Instruction.Variable_B = Current_Instruction2.Variable_A)
+                                  (Current_Instruction.Variable_A = Current_Instruction2.Variable_B and then
+                                   Current_Instruction.Variable_B = Current_Instruction2.Variable_A)
                               then
                                  Variable_A := Input_Variables.Element (Key => Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Name));
                                  Variable_B := Input_Variables.Element (Key => Ada.Strings.Unbounded.To_String (Current_Instruction2.Variable_Name));
@@ -522,25 +506,21 @@ package body Day7_2026 is
                            end if;
                         end if;
                      end if;
-
-                     Cursor_2 := Instruction_List.Next (Cursor_2);
                   end loop;
 
                when Add_Offset =>
-                   Cursor_2 := Instruction_List.First (Container => Input_Instruction_List);
-
-                  while Cursor_2 /= Instruction_List.No_Element
+                  For Cursor_2 of Input_Instruction_List
                   loop
                      if (Cursor /= Cursor_2)
                      then
-                        Current_Instruction2 := Instruction_List.Element (Position => Cursor_2);
+                        Current_Instruction2 := Cursor_2;
                         if Current_Instruction2.Instruction = Add_Offset
                           and then
                             Current_Instruction2.Variable_Name = Current_Instruction.Variable_Name
                             and then
                               Current_Instruction2.X_Offset = Current_Instruction.X_Offset
                               and then
-                              Current_Instruction2.Y_Offset = Current_Instruction.Y_Offset
+                                Current_Instruction2.Y_Offset = Current_Instruction.Y_Offset
                         then
                            Variable_A := Input_Variables.Element (Key => Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Dest));
                            Variable_C := Input_Variables.Element (Key => Ada.Strings.Unbounded.To_String (Current_Instruction2.Variable_Dest));
@@ -570,14 +550,10 @@ package body Day7_2026 is
                            end if;
                         end if;
                      end if;
-
-                     Cursor_2 := Instruction_List.Next (Cursor_2);
                   end loop;
                when others =>
                   null;
             end case;
-
-            Cursor := Instruction_List.Next (Cursor);
          end loop;
 
       end Process_Duplicates;
@@ -596,10 +572,6 @@ package body Day7_2026 is
          Variable_C : Variable_Access_Type;
          Variable_D : Variable_Access_Type;
 
-         From_Iter_1   : Instruction_List.Cursor;
-         From_Iter_2   : Instruction_List.Cursor;
-         Between_Iter  : Instruction_List.Cursor;
-
          Skip            : Boolean;
          Local_X_Offset1 : Integer;
          Local_Y_Offset1 : Integer;
@@ -617,15 +589,12 @@ package body Day7_2026 is
 
                if not Variable_A.Variable_Set or else not Variable_B.Variable_Set
                then
-                  if Input_Variables.Contains (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Dest))
+                  if Variable_A.Variable_Set
                   then
-                     if Variable_A.Variable_Set
-                     then
-                        Variable_B.Coord_X := Variable_A.Coord_X + Current_Instruction.X_Offset;
-                        Variable_B.Coord_Y := Variable_A.Coord_Y + Current_Instruction.Y_Offset;
+                     Variable_B.Coord_X := Variable_A.Coord_X + Current_Instruction.X_Offset;
+                     Variable_B.Coord_Y := Variable_A.Coord_Y + Current_Instruction.Y_Offset;
 
-                        Variable_B.Variable_Set := True;
-                     end if;
+                     Variable_B.Variable_Set := True;
                   end if;
 
                   --  Do a reverse calculation if we have the answer but not the source
@@ -656,52 +625,47 @@ package body Day7_2026 is
 
                if not Variable_A.Variable_Set  or else not Variable_B.Variable_Set or else not Variable_C.Variable_Set
                then
-                  if Input_Variables.Contains (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_A))
-                    and then
-                      Input_Variables.Contains (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_B))
+                  if Variable_A.Variable_Set and then Variable_B.Variable_Set
                   then
-                     if Variable_A.Variable_Set and then Variable_B.Variable_Set
-                     then
-                        Variable_C.Coord_X := (Variable_A.Coord_X + Variable_B.Coord_X) / 2;
-                        Variable_C.Coord_Y := (Variable_A.Coord_Y + Variable_B.Coord_Y) / 2;
+                     Variable_C.Coord_X := (Variable_A.Coord_X + Variable_B.Coord_X) / 2;
+                     Variable_C.Coord_Y := (Variable_A.Coord_Y + Variable_B.Coord_Y) / 2;
 
-                        Variable_C.Variable_Set := True;
+                     Variable_C.Variable_Set := True;
 
-                        Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Name) &
-                                                " is between " & Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_A) &
-                                                " and " & Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_B));
-                        Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Name) &
-                                                " is (" & Variable_C.Coord_X'Img & "," & Variable_C.Coord_Y'Img & ")");
-                     end if;
+                     Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Name) &
+                                             " is between " & Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_A) &
+                                             " and " & Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_B));
+                     Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Name) &
+                                             " is (" & Variable_C.Coord_X'Img & "," & Variable_C.Coord_Y'Img & ")");
                   end if;
 
-               --  Do reverse calculations if we have the answer and 1 of the sources
-               if not Variable_A.Variable_Set and then Variable_B.Variable_Set and then Variable_C.Variable_Set
-               then
-                  Variable_A.Coord_X := (Variable_C.Coord_X * 2) - Variable_B.Coord_X;
-                  Variable_A.Coord_Y := (Variable_C.Coord_Y * 2) - Variable_B.Coord_Y;
+                  --  Do reverse calculations if we have the answer and 1 of the sources
+                  if not Variable_A.Variable_Set and then Variable_B.Variable_Set and then Variable_C.Variable_Set
+                  then
+                     Variable_A.Coord_X := (Variable_C.Coord_X * 2) - Variable_B.Coord_X;
+                     Variable_A.Coord_Y := (Variable_C.Coord_Y * 2) - Variable_B.Coord_Y;
 
-                  Variable_A.Variable_Set := True;
+                     Variable_A.Variable_Set := True;
 
-                  Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Name) &
-                                          " is between " & Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_A) &
-                                          " and " & Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_B));
-                  Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Name) &
-                                          " is (" & Variable_C.Coord_X'Img & "," & Variable_C.Coord_Y'Img & ") - setting first");
-               end if;
+                     Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Name) &
+                                             " is between " & Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_A) &
+                                             " and " & Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_B));
+                     Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Name) &
+                                             " is (" & Variable_C.Coord_X'Img & "," & Variable_C.Coord_Y'Img & ") - setting first");
+                  end if;
 
-               if Variable_A.Variable_Set and then not Variable_B.Variable_Set and then Variable_C.Variable_Set
-               then
-                  Variable_B.Coord_X := (Variable_C.Coord_X * 2) - Variable_A.Coord_X;
-                  Variable_B.Coord_Y := (Variable_C.Coord_Y * 2) - Variable_A.Coord_Y;
+                  if Variable_A.Variable_Set and then not Variable_B.Variable_Set and then Variable_C.Variable_Set
+                  then
+                     Variable_B.Coord_X := (Variable_C.Coord_X * 2) - Variable_A.Coord_X;
+                     Variable_B.Coord_Y := (Variable_C.Coord_Y * 2) - Variable_A.Coord_Y;
 
-                  Variable_B.Variable_Set := True;
+                     Variable_B.Variable_Set := True;
 
-                  Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Name) &
-                                          " is between " & Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_A) &
-                                          " and " & Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_B));
-                  Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Name) &
-                                          " is (" & Variable_C.Coord_X'Img & "," & Variable_C.Coord_Y'Img & ") - setting second");
+                     Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Name) &
+                                             " is between " & Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_A) &
+                                             " and " & Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_B));
+                     Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Current_Instruction.Variable_Name) &
+                                             " is (" & Variable_C.Coord_X'Img & "," & Variable_C.Coord_Y'Img & ") - setting second");
 
                   end if;
                end if;
@@ -714,36 +678,34 @@ package body Day7_2026 is
                --  this will then give us a new result, which hopefully gives us enough of a cascade
                --  to get to the end
                --  A is between B and C      A is known
-               --  B is Z from D
-               --  C is Z from E
+               --  B is Z from D (b = z + d)
+               --  C is Z from E (c = z + e)
                --
                --  F is between D and E
                --
                --  therefore A = (B + C) / 2
                --
-               --  therefore F = (B + Z + C + Z) / 2
-               --            F = (B + C + 2Z) / 2
-               --            F = (B + C) / 2 + Z
-               --            F = A + Z
+               --  therefore F = (B - Z + C - Z) / 2
+               --            F = (B + C - 2Z) / 2
+               --            F = (B + C) / 2 - Z
+               --            F = A - Z
                if Variable_C.Variable_Set
                then
-                  From_Iter_1  := Instruction_List.First (Container => Input_Instruction_List);
-
-                  while From_Iter_1 /= Instruction_List.No_Element
+                  For From_Iter_1 Of Input_Instruction_List
                   loop
-                     From_Instruction1 := Instruction_List.Element (Position => From_Iter_1);
+                     From_Instruction1 := From_Iter_1;
                      if From_Instruction1.Instruction = Add_Offset
                      then
                         Skip := False;
                         if Variable_A.Variable_Name = From_Instruction1.Variable_Dest
                         then
-                           Local_X_Offset1 := From_Instruction1.X_Offset;
-                           Local_Y_Offset1 := From_Instruction1.Y_Offset;
+                           Local_X_Offset1 := -From_Instruction1.X_Offset;
+                           Local_Y_Offset1 := -From_Instruction1.Y_Offset;
                            From_Instruction1_Name := From_Instruction1.Variable_Name;
                         elsif Variable_A.Variable_Name = From_Instruction1.Variable_Name
                         then
-                           Local_X_Offset1 := -From_Instruction1.X_Offset;
-                           Local_Y_Offset1 := -From_Instruction1.Y_Offset;
+                           Local_X_Offset1 := From_Instruction1.X_Offset;
+                           Local_Y_Offset1 := From_Instruction1.Y_Offset;
                            From_Instruction1_Name := From_Instruction1.Variable_Dest;
                         else
                            Skip := True;
@@ -751,75 +713,68 @@ package body Day7_2026 is
 
                         if not Skip
                         then
-                           From_Iter_2  := Instruction_List.First (Container => Input_Instruction_List);
-                           while From_Iter_2 /= Instruction_List.No_Element
+                           For From_Iter_2 of Input_Instruction_List
                            loop
-                              From_Instruction2 := Instruction_List.Element (Position => From_Iter_2);
-
-                              if From_Instruction2.Instruction = Add_Offset
+                              if From_Iter_2 /= From_Iter_1
                               then
-                                 Skip := False;
-                                 if Variable_B.Variable_Name = From_Instruction2.Variable_Dest
+                                 From_Instruction2 := From_Iter_2;
+                                 if From_Instruction2.Instruction = Add_Offset
                                  then
-                                    Local_X_Offset2 := From_Instruction2.X_Offset;
-                                    Local_Y_Offset2 := From_Instruction2.Y_Offset;
-                                    From_Instruction2_Name := From_Instruction2.Variable_Name;
-                                 elsif Variable_B.Variable_Name = From_Instruction2.Variable_Name
-                                 then
-                                    Local_X_Offset2 := -From_Instruction2.X_Offset;
-                                    Local_Y_Offset2 := -From_Instruction2.Y_Offset;
-                                    From_Instruction2_Name := From_Instruction2.Variable_Dest;
-                                 else
-                                    Skip := True;
-                                 end if;
+                                    Skip := False;
+                                    if Variable_B.Variable_Name = From_Instruction2.Variable_Dest
+                                    then
+                                       Local_X_Offset2 := -From_Instruction2.X_Offset;
+                                       Local_Y_Offset2 := -From_Instruction2.Y_Offset;
+                                       From_Instruction2_Name := From_Instruction2.Variable_Name;
+                                    elsif Variable_B.Variable_Name = From_Instruction2.Variable_Name
+                                    then
+                                       Local_X_Offset2 := From_Instruction2.X_Offset;
+                                       Local_Y_Offset2 := From_Instruction2.Y_Offset;
+                                       From_Instruction2_Name := From_Instruction2.Variable_Dest;
+                                    else
+                                       Skip := True;
+                                    end if;
 
-                                 if not Skip and then
-                                   Local_X_Offset1 = Local_X_Offset2 and then
-                                   Local_Y_Offset1 = Local_Y_Offset2
-                                 then
-                                    Between_Iter := Instruction_List.First (Container => Input_Instruction_List);
-                                    while Between_Iter /= Instruction_List.No_Element
-                                    loop
-                                       Between_Instruction := Instruction_List.Element (Position => Between_Iter);
+                                    if not Skip and then
+                                      Local_X_Offset1 = Local_X_Offset2 and then
+                                      Local_Y_Offset1 = Local_Y_Offset2
+                                    then
+                                       for Between_Iter of Input_Instruction_List
+                                       loop
+                                          Between_Instruction := Between_Iter;
 
-                                       if Between_Instruction.Instruction = Mid_Point
-                                         and then
-                                           ((Between_Instruction.Variable_A = From_Instruction1_Name
-                                             and then
-                                             Between_Instruction.Variable_B = From_Instruction2_Name)
-                                            or else
-                                              (Between_Instruction.Variable_A = From_Instruction2_Name
-                                               and then
-                                               Between_Instruction.Variable_B = From_Instruction1_Name))
-                                       then
-                                          Variable_D :=
-                                            Input_Variables.Element (Key => Ada.Strings.Unbounded.To_String (Between_Instruction.Variable_Name));
-
-                                          if not Variable_D.Variable_Set
+                                          if Between_Instruction.Instruction = Mid_Point
+                                            and then
+                                              ((Between_Instruction.Variable_A = From_Instruction1_Name
+                                                and then
+                                                Between_Instruction.Variable_B = From_Instruction2_Name)
+                                               or else
+                                                 (Between_Instruction.Variable_A = From_Instruction2_Name
+                                                  and then
+                                                  Between_Instruction.Variable_B = From_Instruction1_Name))
                                           then
-                                             Variable_D.Coord_X := Variable_C.Coord_X + Local_X_Offset1;
-                                             Variable_D.Coord_Y := Variable_C.Coord_Y + Local_Y_Offset1;
+                                             Variable_D :=
+                                               Input_Variables.Element (Key => Ada.Strings.Unbounded.To_String (Between_Instruction.Variable_Name));
 
-                                             Variable_D.Variable_Set := Variable_C.Variable_Set;
+                                             if not Variable_D.Variable_Set
+                                             then
+                                                Variable_D.Coord_X := Variable_C.Coord_X - Local_X_Offset1;
+                                                Variable_D.Coord_Y := Variable_C.Coord_Y - Local_Y_Offset1;
 
-                                             Ada.Text_Io.Put_Line ("Setting " & Ada.Strings.Unbounded.To_String (Between_Instruction.Variable_Name) &
-                                                                     " from " & Ada.Strings.Unbounded.To_String (Variable_C.Variable_Name) &
-                                                                     " and (" & Variable_C.Coord_X'Img & "," & Variable_C.Coord_Y'Img & ")");
+                                                Variable_D.Variable_Set := Variable_C.Variable_Set;
+
+                                                Ada.Text_Io.Put_Line ("Setting " & Ada.Strings.Unbounded.To_String (Between_Instruction.Variable_Name) &
+                                                                        " from " & Ada.Strings.Unbounded.To_String (Variable_C.Variable_Name) &
+                                                                        " and (" & Variable_C.Coord_X'Img & "," & Variable_C.Coord_Y'Img & ")");
+                                             end if;
                                           end if;
-                                       end if;
-
-                                       Instruction_List.Next (Between_Iter);
-
-                                    end loop;
+                                       end loop;
+                                    end if;
                                  end if;
                               end if;
-                              Instruction_List.Next (From_Iter_2);
                            end loop;
                         end if;
                      end if;
-
-                     Instruction_List.Next (From_Iter_1);
-
                   end loop;
                end if;
 
@@ -850,56 +805,47 @@ package body Day7_2026 is
 
          Process_Duplicates;
 
-         Cursor := Instruction_List.First (Container => Input_Instruction_List);
-
-         while Cursor /= Instruction_List.No_Element
+         for Cursor of Input_Instruction_List
          loop
-            Current_Instruction := Instruction_List.Element (Position => Cursor);
+            Current_Instruction := Cursor;
 
-            Process_Single_Instruction(Current_Instruction => Current_Instruction);
-
-            Cursor := Instruction_List.Next (Cursor);
+            Process_Single_Instruction (Current_Instruction => Current_Instruction);
          end loop;
 
-         Variable_Iter := Input_Variables.First;
          Unused_Count := 0;
 
          --  count how many answers are still uncomputed - we could also have done this
          --  by keeping track of the number of unsolved instructions
          --  we just want a way to abandon the main loop when we haven't solved anything this time
-         while Variable_Iter /= Variable_Hashed_Maps.No_Element
+         for Variable_Iter of Input_Variables
          loop
-            Variable_A := Variable_Hashed_Maps.Element (Position => Variable_Iter);
+            Variable_A := Variable_Iter;
             if not Variable_A.Variable_Set
             then
                --  Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Variable_A.Variable_Name));
                Unused_Count := @ + 1;
             end if;
-            Variable_Hashed_Maps.Next (Position => Variable_Iter);
          end loop;
 
          Ada.Text_IO.Put_Line ("Unused_Count " & Unused_Count'Img);
 
       end loop;
 
-      Ada.Text_IO.Put_Line("Shovel " & Shovel.Coord_X'Img & "," & Shovel.Coord_Y'Img);
-      Ada.Text_IO.Put_Line("X " & X.Coord_X'Img & "," & X.Coord_Y'Img);
+      Ada.Text_IO.Put_Line ("Shovel " & Shovel.Coord_X'Img & "," & Shovel.Coord_Y'Img);
+      Ada.Text_IO.Put_Line ("X " & X.Coord_X'Img & "," & X.Coord_Y'Img);
 
       Unused_Count := 0;
-      Variable_Iter := Input_Variables.First;
-
-      while Variable_Iter /= Variable_Hashed_Maps.No_Element
+      For Variable_Iter of Input_Variables
       loop
-         Variable_A := Variable_Hashed_Maps.Element (Position => Variable_Iter);
+         Variable_A := Variable_Iter;
          if not Variable_A.Variable_Set
          then
             Ada.Text_Io.Put_Line (Ada.Strings.Unbounded.To_String (Variable_A.Variable_Name));
             Unused_Count := @ + 1;
          end if;
-         Variable_Hashed_Maps.Next(Position => Variable_Iter);
       end loop;
 
-      Ada.Text_IO.Put_Line("Unused_Count " & Unused_Count'Img);
+      Ada.Text_IO.Put_Line ("Unused_Count " & Unused_Count'Img);
 
       Ada.Text_IO.Close (Input_File);
 
